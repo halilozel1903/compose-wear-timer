@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-wear-timer/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-wear-timer/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-wear-timer"><img src="https://jitpack.io/v/halilozel1903/compose-wear-timer.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
-  <img src="https://img.shields.io/badge/Compose%20for%20Wear%20OS-1.6-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose for Wear OS 1.6">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Compose%20for%20Wear%20OS-1.6-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose for Wear OS 1.7">
   <img src="https://img.shields.io/badge/minSdk-30-3DDC84?logo=android&logoColor=white" alt="minSdk 30">
   <img src="https://img.shields.io/badge/platform-Wear%20OS-3DDC84?logo=wearos&logoColor=white" alt="Wear OS">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
@@ -67,13 +67,13 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-wear-timer:compose-wear-timer:1.0.0")
+    implementation("com.github.halilozel1903.compose-wear-timer:compose-wear-timer:1.1.0")
     // Pure Kotlin timer, workout plan, alert and formatting logic only (for JVM/KMP modules):
-    // implementation("com.github.halilozel1903.compose-wear-timer:compose-wear-timer-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-wear-timer:compose-wear-timer-core:1.1.0")
 }
 ```
 
-The library brings `androidx.wear.compose:compose-material3` and `compose-foundation` 1.6.1 and `androidx.wear:wear-ongoing` 1.0.0 as `api` dependencies, adds the `VIBRATE` permission and needs `minSdk` 30 (Wear OS 3). Your app's manifest should declare it is a watch app:
+The library brings `androidx.wear.compose:compose-material3` and `compose-foundation` 1.7.2 and `androidx.wear:wear-ongoing` 1.1.1 as `api` dependencies, adds the `VIBRATE` permission and needs `minSdk` 30 (Wear OS 3). Your app's manifest should declare it is a watch app:
 
 ```xml
 <uses-feature android:name="android.hardware.type.watch" />
@@ -258,9 +258,20 @@ adb shell am start -n io.github.halilozel1903.weartimer.sample/.MainActivity --e
 | `weartimer` | Compose for Wear OS: `CountdownRing`, `DurationPicker`, `IntervalWorkoutScreen`, timer states, `WearHaptics`, `OngoingTimer`. Published as `compose-wear-timer` |
 | `sample` | The Tabata Wear OS app with its foreground service and screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 30 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Compose for Wear OS 1.6 (`compose-material3`, `compose-foundation`) · Wear Ongoing Activity 1.0 · Rotary input · GitHub Actions with a Wear OS emulator
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Compose for Wear OS 1.7 (`compose-material3`, `compose-foundation`) · Wear Ongoing Activity 1.1 · Rotary input · GitHub Actions with a Wear OS emulator
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
